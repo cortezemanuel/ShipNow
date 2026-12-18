@@ -97,7 +97,15 @@ class OrderService {
       throw new AppError("ORDER_CUSTOMER_FORBIDDEN");
     }
 
-    const order = await orderRepository.create(orderData);
+    const total = orderData.items.reduce(
+      (acc, item) => acc + item.quantity * item.price,
+      0,
+    );
+
+    const order = await orderRepository.create({
+      ...orderData,
+      total,
+    });
 
     logger.info("Pedido creado correctamente", {
       orderId: order._id.toString(),

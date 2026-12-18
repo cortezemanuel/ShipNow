@@ -97,6 +97,7 @@ describe("Testing endpoints de Orders", () => {
       "deliveryAddress",
       orderData.deliveryAddress,
     );
+    expect(response.body.payload.total).to.equal(1600);
   });
 
   it("Rechazar la creación sin cliente", async () => {
