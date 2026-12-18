@@ -62,9 +62,24 @@ const router = Router();
  *                   type: string
  *                   example: success
  *                 payload:
- *                   type: array
- *                   items:
- *                     $ref: '#/components/schemas/Product'
+ *                   type: object
+ *                   properties:
+ *                     products:
+ *                       type: array
+ *                       items:
+ *                         $ref: '#/components/schemas/Product'
+ *                     total:
+ *                       type: integer
+ *                       example: 25
+ *                     page:
+ *                       type: integer
+ *                       example: 1
+ *                     limit:
+ *                       type: integer
+ *                       example: 10
+ *                     totalPages:
+ *                       type: integer
+ *                       example: 3
  *       500:
  *         description: Error interno del servidor
  *         content:
